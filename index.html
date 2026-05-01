@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никита & Наталия | Роспись 03.07.2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background-color: #27ae60;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Навигация */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-container a {
+            color: #555;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-container a:hover {
+            color: #27ae60;
+        }
+
+        .nav-container a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #27ae60;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-container a:hover::after {
+            width: 100%;
+        }
+
+        /* Герой-секция */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #f9f7f0 0%, #ffffff 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            letter-spacing: 2px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .date-badge span {
+            color: #27ae60;
+        }
+
+        /* Основные секции */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-light {
+            background-color: #f9f9f9;
+        }
+
+        /* Приглашение */
+        .invitation-text {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.25rem;
+            text-align: center;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .email-link {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .email-link:hover {
+            color: #1e8449;
+            text-decoration: underline;
+        }
+
+        /* Календарь */
+        .calendar-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .calendar-date-time {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #27ae60;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .calendar-day {
+            padding: 15px 5px;
+            font-weight: 500;
+            color: #777;
+        }
+
+        .calendar-date {
+            padding: 15px 5px;
+            font-size: 1.1rem;
+            position: relative;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .calendar-date:hover {
+            background-color: #f0f0f0;
+        }
+
+        .calendar-date.registry-day {
+            background-color: #27ae60;
+            color: white;
+            font-weight: bold;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+            position: relative;
+        }
+
+        .calendar-date.registry-day::after {
+            content: '♥';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 1.5rem;
+            color: #e74c3c;
+            background-color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .calendar-date.other-month {
+            color: #ccc;
+        }
+
+        /* Дресс-код */
+        .dresscode-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .dresscode-description {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .white-forbidden {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 25px 50px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .white-forbidden-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #555;
+            position: relative;
+            padding: 0 25px;
+        }
+
+        .cross-line {
+            position: absolute;
+            background-color: #e74c3c;
+            height: 5px;
+            border-radius: 3px;
+            top: 50%;
+            left: 15px;
+            right: 15px;
+            transform: translateY(-50%);
+        }
+
+        .cross-line:nth-child(1) {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .cross-line:nth-child(2) {
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .dresscode-note {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Место проведения */
+        .venue-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .venue-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .venue-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .venue-address {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .map-button {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .map-button:hover {
+            background-color: #1a252f;
+        }
+
+        .venue-image {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            background: #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            background-image: url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Таймер */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .countdown-item {
+            background: white;
+            border-radius: 12px;
+            padding: 30px 20px;
+            min-width: 140px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .countdown-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #27ae60;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .countdown-label {
+            font-size: 1.1rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Анкета */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-deadline {
+            text-align: center;
+            color: #27ae60;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            padding: 10px;
+            background-color: #eafaf1;
+            border-radius: 8px;
+        }
+
+        .form-note {
+            font-style: italic;
+            color: #777;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .telegram-notification {
+            text-align: center;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e3f2fd;
+            border-radius: 12px;
+            border-left: 5px solid #0088cc;
+        }
+
+        .telegram-notification i {
+            color: #0088cc;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .telegram-link {
+            display: inline-block;
+            background-color: #0088cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .telegram-link:hover {
+            background-color: #006699;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            transition: border 0.3s;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+
+        .options-group {
+            margin-bottom: 25px;
+        }
+
+        .options-title {
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.1rem;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .option-row input[type="radio"],
+        .option-row input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1a252f;
+        }
+
+        .form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 70px 0;
+        }
+
+        .footer-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-text {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .footer-contacts {
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+
+        .footer-btn {
+            display: inline-flex;
+            align-items: center;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .footer-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .footer-btn.telegram {
+            background-color: #0088cc;
+        }
+
+        .footer-btn.telegram:hover {
+            background-color: #006699;
+        }
+
+        .footer-btn.email {
+            background-color: #555;
+        }
+
+        .footer-btn.email:hover {
+            background-color: #333;
+        }
+
+        .footer-signature {
+            margin-top: 50px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-container a {
+                margin: 0 10px;
+                font-size: 0.95rem;
+            }
+            
+            .countdown-item {
+                min-width: 110px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+            
+            .form-container, .calendar-container {
+                padding: 30px 20px;
+            }
+            
+            .venue-image {
+                height: 250px;
+            }
+            
+            .calendar-date-time {
+                font-size: 1.2rem;
+            }
+            
+            .white-forbidden-text {
+                font-size: 1.5rem;
+            }
+            
+            .white-forbidden {
+                padding: 20px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-container a {
+                margin: 5px 0;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2.2rem;
+            }
+            
+            .calendar-date-time {
+                font-size: 1rem;
+            }
+            
+            .white-forbidden-text {
+                font-size: 1.3rem;
+            }
+            
+            .white-forbidden {
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#invitation">Приглашение</a>
+            <a href="#calendar">Дата</a>
+            <a href="#venue">Место</a>
+            <a href="#countdown">Таймер</a>
+            <a href="#dresscode">Дресс-код</a>
+            <a href="#form">Анкета</a>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Никита & Наталия</h1>
+            <div class="date-badge">Роспись <span>03.07.2026</span> в <span>12:20</span></div>
+        </div>
+    </section>
+
+    <!-- Приглашение -->
+    <section id="invitation" class="section">
+        <div class="container">
+            <h2 class="section-title">ПРИГЛАШЕНИЕ</h2>
+            <div class="invitation-text">
+                Дорогие гости!<br><br>
+                Приглашаем вас разделить с нами радость особенного для нас события 
+                и стать частью нашей семейной истории. Мы будем безмерно рады видеть 
+                вас на нашей росписи!<br><br>
+                По всем вопросам: <a href="mailto:borntodie8@mail.ru" class="email-link">borntodie8@mail.ru</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Календарь -->
+    <section id="calendar" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">ИЮЛЬ 2026</h2>
+            <div class="calendar-container">
+                <div class="calendar-header">День нашей росписи</div>
+                <div class="calendar-date-time">3 июля 2026 года в 12:20</div>
+                <div class="calendar">
+                    <div class="calendar-day">ПН</div>
+                    <div class="calendar-day">ВТ</div>
+                    <div class="calendar-day">СР</div>
+                    <div class="calendar-day">ЧТ</div>
+                    <div class="calendar-day">ПТ</div>
+                    <div class="calendar-day">СБ</div>
+                    <div class="calendar-day">ВС</div>
+                    
+                    <div class="calendar-date other-month">29</div>
+                    <div class="calendar-date other-month">30</div>
+                    <div class="calendar-date">1</div>
+                    <div class="calendar-date">2</div>
+                    <div class="calendar-date registry-day">3</div>
+                    <div class="calendar-date">4</div>
+                    <div class="calendar-date">5</div>
+                    <div class="calendar-date">6</div>
+                    <div class="calendar-date">7</div>
+                    <div class="calendar-date">8</div>
+                    <div class="calendar-date">9</div>
+                    <div class="calendar-date">10</div>
+                    <div class="calendar-date">11</div>
+                    <div class="calendar-date">12</div>
+                    <div class="calendar-date">13</div>
+                    <div class="calendar-date">14</div>
+                    <div class="calendar-date">15</div>
+                    <div class="calendar-date">16</div>
+                    <div class="calendar-date">17</div>
+                    <div class="calendar-date">18</div>
+                    <div class="calendar-date">19</div>
+                    <div class="calendar-date">20</div>
+                    <div class="calendar-date">21</div>
+                    <div class="calendar-date">22</div>
+                    <div class="calendar-date">23</div>
+                    <div class="calendar-date">24</div>
+                    <div class="calendar-date">25</div>
+                    <div class="calendar-date">26</div>
+                    <div class="calendar-date">27</div>
+                    <div class="calendar-date">28</div>
+                    <div class="calendar-date">29</div>
+                    <div class="calendar-date">30</div>
+                    <div class="calendar-date">31</div>
+                    <div class="calendar-date other-month">1</div>
+                    <div class="calendar-date other-month">2</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Место проведения -->
+<section id="venue" class="section">
+    <div class="container">
+        <h2 class="section-title">МЕСТО ПРОВЕДЕНИЯ</h2>
+        <div class="venue-container">
+            <div class="venue-info">
+                <h3 class="venue-name">РЕСТОРАН "БОНЖУР"</h3>
+                <p class="venue-address">
+                    Республика Коми,<br>
+                    г. Ухта,<br>
+                    ул. Бонжурная, д. 15<br>
+                    (вход со стороны парка)
+                </p>
+                <a href="https://maps.google.com/?q=Ухта+Бонжурная+15" 
+                   target="_blank" class="map-button">
+                    СМОТРЕТЬ НА КАРТЕ →
+                </a>
+            </div>
+            <img src="https://avatars.mds.yandex.net/get-altay/14782168/2a0000019935d90820e4f725902d425805ca/XXXL" 
+                 alt="Ресторан" 
+                 style="width: 100%; max-width: 500px; height: 350px; object-fit: cover; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+        </div>
+    </div>
+</section>
+
+    <!-- Дресс-код -->
+    <section id="dresscode" class="section">
+        <div class="container">
+            <h2 class="section-title">ДРЕСС-КОД</h2>
+            <p class="dresscode-description">
+                Все цвета приветствуются на нашем празднике! 
+                Единственное ограничение:
+            </p>
+            <div class="dresscode-container">
+                <div class="white-forbidden">
+                    <div class="cross-line"></div>
+                    <div class="cross-line"></div>
+                    <div class="white-forbidden-text">БЕЛЫЙ</div>
+                </div>
+                <p class="dresscode-note">
+                    Пожалуйста, воздержитесь от белого цвета в одежде
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Таймер -->
+    <section id="countdown" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">ДО РОСПИСИ ОСТАЛОСЬ...</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">000</div>
+                    <div class="countdown-label">Дней</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Часов</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Минут</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Секунд</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анкета гостя -->
+<section id="form" class="section section-light">
+    <div class="container">
+        <h2 class="section-title">АНКЕТА ГОСТЯ</h2>
+        <p class="form-note">
+            Заполните анкету и нажмите "Отправить" — откроется ваша почта с готовым письмом.
+            Если вы планируете прийти с парой или семьёй, заполните анкету на каждого гостя отдельно.
+        </p>
+        
+        <div class="form-container">
+            <div class="form-deadline">Пожалуйста, заполните до 25.06.2026</div>
+            
+            <form id="guestForm" onsubmit="sendEmail(event)">
+                
+                <div class="form-group">
+                    <label class="form-label" for="lastname">ФАМИЛИЯ *</label>
+                    <input type="text" id="lastname" class="form-input" placeholder="Иванов" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="firstname">ИМЯ *</label>
+                    <input type="text" id="firstname" class="form-input" placeholder="Сергей" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="attendance">ПРИСУТСТВИЕ НА РОСПИСИ *</label>
+                    <select id="attendance" class="form-select" required>
+                        <option value="" disabled selected>Выберите вариант</option>
+                        <option value="С радостью приду">С радостью приду</option>
+                        <option value="К сожалению, не смогу">К сожалению, не смогу</option>
+                        <option value="Пока не уверен(а)">Пока не уверен(а)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="guests">КОЛИЧЕСТВО ГОСТЕЙ (включая вас)</label>
+                    <select id="guests" class="form-select">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5+">5+</option>
+                    </select>
+                </div>
+                
+                <div class="options-group">
+                    <div class="options-title">ПРЕДПОЧТЕНИЯ ПО ЕДЕ *</div>
+                    <div class="option-row">
+                        <input type="radio" id="meat" name="food" value="Мясо" required>
+                        <label for="meat">Мясо</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" id="fish" name="food" value="Рыба">
+                        <label for="fish">Рыба</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" id="vegetarian" name="food" value="Вегетарианские блюда">
+                        <label for="vegetarian">Вегетарианские блюда</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" id="food-no-pref" name="food" value="Не имеет значения">
+                        <label for="food-no-pref">Не имеет значения</label>
+                    </div>
+                </div>
+                
+                <div class="options-group">
+                    <div class="options-title">ПРЕДПОЧТЕНИЯ ПО НАПИТКАМ</div>
+                    <div class="option-row">
+                        <input type="checkbox" id="champagne" name="drinks" value="Шампанское">
+                        <label for="champagne">Шампанское</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="checkbox" id="red-wine" name="drinks" value="Вино красное">
+                        <label for="red-wine">Вино красное</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="checkbox" id="white-wine" name="drinks" value="Вино белое">
+                        <label for="white-wine">Вино белое</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="checkbox" id="strong-alcohol" name="drinks" value="Крепкий алкоголь">
+                        <label for="strong-alcohol">Крепкий алкоголь</label>
+                    </div>
+                    <div class="option-row">
+                        <input type="checkbox" id="non-alcoholic" name="drinks" value="Безалкогольные напитки">
+                        <label for="non-alcoholic">Безалкогольные напитки</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">ВАШИ ПОЖЕЛАНИЯ И КОММЕНТАРИИ</label>
+                    <textarea id="message" class="form-textarea" placeholder="Напишите ваши пожелания, вопросы или особые пожелания по меню..."></textarea>
+                </div>
+
+                <div class="telegram-notification">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Свяжитесь с нами в Telegram!</h3>
+                    <p>Если у вас есть вопросы или вы хотите сообщить о своем присутствии лично, напишите нам в Telegram:</p>
+                    <a href="https://t.me/nataslastt" target="_blank" class="telegram-link">
+                        <i class="fab fa-telegram"></i> Написать @nataslastt
+                    </a>
+                </div>
+                
+                <button type="submit" class="submit-btn">✉️ ОТПРАВИТЬ ЧЕРЕЗ СВОЮ ПОЧТУ</button>
+                
+                <p style="text-align: center; margin-top: 12px; color: #888; font-size: 0.9rem;">
+                    Откроется ваша почтовая программа с готовым текстом письма
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+<body>
+    <script>
+    function sendEmail(event) {
+        event.preventDefault();
+        
+        // Собираем данные
+        const firstName = document.getElementById('firstname').value.trim();
+        const lastName = document.getElementById('lastname').value.trim();
+        const attendance = document.getElementById('attendance').value;
+        const guests = document.getElementById('guests').value;
+        const message = document.getElementById('message').value.trim();
+        
+        // Еда
+        const foodRadio = document.querySelector('input[name="food"]:checked');
+        const food = foodRadio ? foodRadio.value : 'Не указано';
+        
+        // Напитки
+        const drinksChecked = document.querySelectorAll('input[name="drinks"]:checked');
+        const drinks = drinksChecked.length > 0 
+            ? Array.from(drinksChecked).map(cb => cb.value).join(', ') 
+            : 'Не указано';
+        
+        // Тема письма
+        const subject = 'Анкета гостя: ' + firstName + ' ' + lastName;
+        
+        // Текст письма
+        const body = 
+            'Здравствуйте, Никита и Наталия!\n\n' +
+            '──────────────────────\n' +
+            'АНКЕТА ГОСТЯ\n' +
+            '──────────────────────\n\n' +
+            '👤 Фамилия: ' + lastName + '\n' +
+            '👤 Имя: ' + firstName + '\n' +
+            '📅 Присутствие: ' + attendance + '\n' +
+            '👥 Количество гостей: ' + guests + '\n' +
+            '🍽️ Предпочтения по еде: ' + food + '\n' +
+            '🥂 Предпочтения по напиткам: ' + drinks + '\n' +
+            '💬 Пожелания: ' + (message || 'Нет') + '\n\n' +
+            '──────────────────────\n' +
+            'С уважением,\n' +
+            firstName + ' ' + lastName;
+        
+        // Открываем почтовую программу
+        const mailtoLink = 'mailto:borntodie8@mail.ru' +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
+        
+        window.location.href = mailtoLink;
+    }
+    </script>
+</body>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-names">Никита & Наталия</div>
+            <p class="footer-text">
+                Будем рады видеть вас на нашей росписи!<br>
+                С любовью и нетерпением ждем нашей встречи 3 июля 2026 года.
+            </p>
+            <div class="footer-contacts">
+                <p>Свяжитесь с нами:</p>
+                <a href="https://t.me/nataslastt" target="_blank" class="footer-btn telegram">
+                    <i class="fab fa-telegram"></i> @nataslastt
+                </a>
+                <a href="mailto:borntodie8@mail.ru" class="footer-btn email">
+                    <i class="fas fa-envelope"></i> borntodie8@mail.ru
+                </a>
+            </div>
+            <div class="footer-signature">
+                © 2026 | Сайт росписи Никиты и Наталии
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // ТАЙМЕР ОБРАТНОГО ОТСЧЁТА
+        // ==========================================
+        function updateCountdown() {
+            const registryDate = new Date('July 3, 2026 12:20:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = registryDate - now;
+            
+            if (timeLeft > 0) {
+                // Дата ещё не наступила — считаем
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(3, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                // Дата уже прошла
+                document.getElementById('days').textContent = '000';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+        
+        // Запускаем сразу и обновляем каждую секунду
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // ==========================================
+        // ОБРАБОТКА ФОРМЫ
+        // ==========================================
+        document.getElementById('guestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            
+            // Собираем данные
+            const formData = {
+                lastName: document.getElementById('lastname').value,
+                firstName: document.getElementById('firstname').value,
+                attendance: document.getElementById('attendance').value,
+                guests: document.getElementById('guests').value,
+                food: document.querySelector('input[name="food"]:checked')?.value || 'не указано',
+                drinks: Array.from(document.querySelectorAll('input[name="drinks"]:checked'))
+                            .map(cb => cb.value),
+                message: document.getElementById('message').value,
+                date: new Date().toLocaleString('ru-RU')
+            };
+            
+            // Показываем что сохраняем
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'СОХРАНЯЕТСЯ...';
+            
+            // Сохраняем в localStorage
+            const allResponses = JSON.parse(localStorage.getItem('weddingResponses') || '[]');
+            allResponses.push(formData);
+            localStorage.setItem('weddingResponses', JSON.stringify(allResponses));
+            
+            // Показываем успех
+            setTimeout(() => {
+                formMessage.className = 'form-message success';
+                formMessage.textContent = '✅ Спасибо! Ваш ответ сохранён.';
+                submitBtn.textContent = 'ОТПРАВЛЕНО ✓';
+                
+                // Очищаем форму
+                setTimeout(() => {
+                    document.getElementById('guestForm').reset();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'ОТПРАВИТЬ ОТВЕТ';
+                    formMessage.style.display = 'none';
+                }, 3000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
